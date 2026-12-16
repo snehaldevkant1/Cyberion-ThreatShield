@@ -1,0 +1,21 @@
+title: PowerShell Decodes Gzip-Compressed Base64 Script Block
+id: 329c9f76-5dda-4439-97a5-4b6b6d7b1fe8
+status: experimental
+description: Detects PowerShell script blocks that combine Base64 decoding and GZip decompression.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.t1059.001
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection:
+    EventID: 4104
+    ScriptBlockText|contains|all:
+      - 'FromBase64String'
+      - 'GzipStream'
+  condition: selection
+falsepositives:
+  - Administrative or software deployment scripts that process Base64-encoded compressed content
+level: high

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960" role="img" aria-labelledby="title description">
+  <title id="title">Cyberion ThreatShield project workflow architecture</title>
+  <desc id="description">A workflow for analyzing public security logs, creating and testing Sigma detections, threat hunting, incident investigation, and producing documented deliverables. No application is built.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#42658a"/>
+    </marker>
+    <style>
+      .title { font: 700 30px "Segoe UI", Arial, sans-serif; fill: #183153; }
+      .subtitle { font: 16px "Segoe UI", Arial, sans-serif; fill: #526579; }
+      .heading { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #183153; }
+      .body { font: 15px "Segoe UI", Arial, sans-serif; fill: #34495e; }
+      .small { font: 13px "Segoe UI", Arial, sans-serif; fill: #526579; }
+      .box { fill: #ffffff; stroke: #9db2c8; stroke-width: 2; rx: 12; }
+      .softblue { fill: #edf5fc; stroke: #7fa4c8; stroke-width: 2; rx: 12; }
+      .softgreen { fill: #eef7f2; stroke: #83b49a; stroke-width: 2; rx: 12; }
+      .softgold { fill: #fff7e8; stroke: #d3ae61; stroke-width: 2; rx: 12; }
+      .arrow { fill: none; stroke: #42658a; stroke-width: 2.5; marker-end: url(#arrow); }
+      .line { fill: none; stroke: #42658a; stroke-width: 2.5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="960" fill="#f7f9fc"/>
+  <text x="600" y="46" text-anchor="middle" class="title">Cyberion ThreatShield</text>
+  <text x="600" y="74" text-anchor="middle" class="subtitle">Detection Engineering &amp; Threat Hunting — analytical workflow, not an application</text>
+
+  <rect x="70" y="105" width="1060" height="115" class="box"/>
+  <text x="600" y="135" text-anchor="middle" class="heading">Public Security Telemetry</text>
+  <rect x="100" y="151" width="300" height="48" class="softblue"/>
+  <rect x="450" y="151" width="300" height="48" class="softblue"/>
+  <rect x="800" y="151" width="300" height="48" class="softblue"/>
+  <text x="250" y="181" text-anchor="middle" class="body">Windows Security / Sysmon</text>
+  <text x="600" y="181" text-anchor="middle" class="body">Zeek network logs</text>
+  <text x="950" y="181" text-anchor="middle" class="body">Authentication logs</text>
+
+  <path d="M600 220 L600 252" class="arrow"/>
+  <rect x="315" y="258" width="570" height="86" class="softblue"/>
+  <text x="600" y="291" text-anchor="middle" class="heading">Explore and document the data</text>
+  <text x="600" y="319" text-anchor="middle" class="body">Python + pandas + Jupyter • inspect fields • create a data dictionary</text>
+
+  <path d="M600 344 L600 370 L310 370 L310 393" class="arrow"/>
+  <path d="M600 370 L890 370 L890 393" class="arrow"/>
+  <rect x="70" y="400" width="480" height="135" class="softgreen"/>
+  <text x="310" y="435" text-anchor="middle" class="heading">Threat Hunting</text>
+  <text x="310" y="465" text-anchor="middle" class="body">Form a testable hypothesis</text>
+  <text x="310" y="490" text-anchor="middle" class="body">Query logs; record evidence and conclusion</text>
+  <text x="310" y="515" text-anchor="middle" class="small">Complete at least 2 documented hunts</text>
+
+  <rect x="650" y="400" width="480" height="135" class="softgold"/>
+  <text x="890" y="435" text-anchor="middle" class="heading">Detection Engineering</text>
+  <text x="890" y="465" text-anchor="middle" class="body">Write Sigma rules and test them on logs</text>
+  <text x="890" y="490" text-anchor="middle" class="body">Review false positives and tune rules</text>
+  <text x="890" y="515" text-anchor="middle" class="small">Deliver 15+ rules, including 3 correlation rules</text>
+
+  <path d="M310 535 L310 565 L600 565" class="line"/>
+  <path d="M890 535 L890 565 L600 565" class="line"/>
+  <path d="M600 565 L600 588" class="arrow"/>
+  <rect x="330" y="595" width="540" height="82" class="softblue"/>
+  <text x="600" y="628" text-anchor="middle" class="heading">Map findings to MITRE ATT&amp;CK</text>
+  <text x="600" y="654" text-anchor="middle" class="body">Assess 20+ techniques across 4+ tactics; track coverage gaps</text>
+
+  <path d="M600 677 L600 704" class="arrow"/>
+  <rect x="250" y="711" width="700" height="95" class="softgreen"/>
+  <text x="600" y="745" text-anchor="middle" class="heading">Investigate confirmed findings</text>
+  <text x="600" y="773" text-anchor="middle" class="body">Build timelines from evidence • assess root cause and impact • classify cases</text>
+  <text x="600" y="795" text-anchor="middle" class="small">Complete at least 2 incident case reports</text>
+
+  <path d="M600 806 L600 829" class="arrow"/>
+  <rect x="70" y="837" width="1060" height="85" class="box"/>
+  <text x="600" y="866" text-anchor="middle" class="heading">Version-controlled project deliverables (Git)</text>
+  <text x="600" y="893" text-anchor="middle" class="body">Sigma rules • coverage matrix • hunt reports • case reports • 3+ playbooks • IOC notes</text>
+  <text x="600" y="914" text-anchor="middle" class="small">Methodology • executive summary • final presentation</text>
+
+  <text x="600" y="946" text-anchor="middle" class="small">No custom application, backend, database, or automated response system is built.</text>
+</svg>

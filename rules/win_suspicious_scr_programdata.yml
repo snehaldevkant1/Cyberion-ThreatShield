@@ -1,0 +1,21 @@
+title: Suspicious SCR Executable in ProgramData
+id: 8ad23e2f-f6e7-44a8-b4f2-9bbbc9b140dc
+name: suspicious_scr_execution
+status: experimental
+description: Detects an SCR executable launched from a nonstandard ProgramData directory.
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+tags:
+  - attack.t1204.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    Image|startswith: 'C:\ProgramData\victim\'
+    Image|endswith: '.scr'
+  condition: selection
+falsepositives:
+  - Authorized software stored in a dedicated ProgramData application directory
+level: high

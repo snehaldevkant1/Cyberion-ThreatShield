@@ -1,0 +1,108 @@
+CYBERION THREATSHIELD - PROJECT HANDOFF
+Updated: 2026-12-11
+
+PURPOSE
+This is an individual detection-engineering and threat-hunting project, not a web-app or software-platform build. It uses public simulated APT29 training telemetry and Zeek DNS logs to develop and test Sigma detections, document hunts and cases, and provide response playbooks. Do not describe the findings as a real-world compromise.
+
+WORKSPACE
+Project root:
+D:\Project 2\Cyberion ThreatShield
+
+Environment:
+- Windows
+- Python 3.13
+- Sigma CLI 4.1.0; pySigma 2.2.0
+- Sigma executable may not be on PATH. Resolve it in PowerShell:
+  $scripts = py -c "import sysconfig; print(sysconfig.get_path('scripts'))"
+  $sigma = Join-Path $scripts 'sigma.exe'
+
+MAIN DATASETS
+- Windows host JSONL:
+  datasets\raw\apt29_evals_day1_manual\apt29_evals_day1_manual_2020-05-01225525.json
+  About 367.5 MB and 196,081 events. Process line-by-line; do not load the entire dataset into memory.
+- Zeek DNS:
+  datasets\raw\NASHUA-zeek_logs\dns.log
+  21 records.
+- These are training datasets. Paths and processes from the dataset are not files/processes on the analyst's own computer.
+
+CURRENT RULE INVENTORY
+Eight standalone rules:
+1. rules\win_hidden_powershell_bypass.yml
+   Hidden PowerShell with execution-policy bypass. ID eaa2a462-1f54-4f4f-9654-7fae2785c0ca. Five Sigma matches; the primary suspicious launch is record #6930. Other matches include child-process events containing the parent's command line.
+2. rules\win_powershell_lsass_access.yml
+   PowerShell accessing LSASS with broad rights. ID b7f09c2e-6ed2-4c8f-a0b1-35a5e3d1c842. Two matches: records #53267 and #53270.
+3. rules\win_suspicious_scr_programdata.yml
+   SCR process image launched from the observed ProgramData victim directory. ID 8ad23e2f-f6e7-44a8-b4f2-9bbbc9b140dc. One tested match, record #373, PID 8524.
+4. rules\win_suspicious_scr_network_connection.yml
+   Initiated TCP connection from the observed SCR path. ID 83e14d0c-31a7-45f0-a16c-9e4a5b7d2c61. One match, record #567; 10.0.1.4 to private IP 192.168.0.5:1234. Purpose unknown; not confirmed C2.
+5. rules\win_suspicious_scr_dns_query.yml
+   DNS query from the observed SCR path for SCRANTON. ID 8b83cd1c-45ee-4904-9c83-e2e1f4c20cd7. One match, record #583.
+6. rules\win_special_privileges_assigned.yml
+   Windows Event ID 4672 special privileges assigned to a logon. ID 98bbd3c6-8bcd-4d5e-8c42-e2788a34a1dd. 212 matches; broad signal with normal service/admin false positives. ATT&CK T1078 is the current mapping; do not infer misuse from the event alone.
+7. rules\win_powershell_remote_thread_lsass.yml
+   PowerShell creates a remote thread in LSASS. ID 5d52d85e-070c-438a-b2c2-d178a2d0aa21. One match, record #53268. Maps to T1055; does not by itself prove successful injection or credential extraction.
+8. rules\win_psexec_service_install.yml
+   PSEXESVC service installation (Event ID 7045). ID 862df2a5-4e16-4306-a253-e7609a1d78f7. Four matches: records #94192, #95444, #96407, #102563. Authorized PsExec administration is a possible explanation. ATT&CK T1543.003.
+
+Three correlation rules (all tested):
+1. rules\mr_scr_process_then_network.yml
+   ID 061efca3-942b-4ee5-96b8-bf813d55be79. One correlation: process launch #373 followed by TCP connection #567, same Process GUID within five minutes.
+2. rules\mr_powershell_then_lsass.yml
+   ID 50879861-69a9-4bf3-b6ea-16441dd8a0d4. Two correlations: PowerShell launch #6930 correlated with LSASS records #53267 and #53270. Grouped by PID 2976. The process GUID is also confirmed to match in the case evidence.
+3. rules\mr_scr_process_network_dns.yml
+   ID 5d5c5b88-703b-4448-86f1-0ef008f4515c. One correlation: records #373, #567, #583 share a Process GUID and occur in order within five minutes.
+
+Sigma CLI matching notes:
+- Syntax requires --events / -e before event-file input.
+- For the mixed JSONL dataset, use --ignore-logsource when testing multiple rules/categories, or specify the applicable product/category for a single rule.
+- Correlation tests must load all referenced base rules and the correlation rule together. Base rules referenced by correlations have name fields.
+- Example:
+  & $sigma check '.\rules\example.yml'
+  & $sigma match --events '.\datasets\raw\apt29_evals_day1_manual\apt29_evals_day1_manual_2020-05-01225525.json' --ignore-logsource '.\rules\base1.yml' '.\rules\base2.yml' '.\rules\correlation.yml'
+
+FINDINGS AND HUNTS
+- Hunt 01: reports\hunt-01-failed-logons.md. Exact failed-logon search found no matching events. Broad searches returned unrelated records. Conclusion is inconclusive, not proof that password guessing did not occur.
+- Hunt 02: reports\hunt-02-hidden-powershell.md. Investigated hidden PowerShell and execution-policy bypass. Five rule matches should not be called five independent launches; process-chain review identified the primary PID 2976 event and child activity.
+- Case 01: reports\case-01-powershell-lsass.md. PowerShell PID 2976 launched at about 02:58:44 UTC and accessed LSASS at about 03:05:16 UTC. The process GUID ties events together. Simulated malicious activity is supported; credential extraction/use is not established.
+- Case 02: reports\case-02-scr-file-staging.md. PID 8524 starts from the dataset path C:\ProgramData\victim, connects to 192.168.0.5:1234, queries DNS including SCRANTON, and creates C:\Users\pbeesly\Downloads\monkey.png. SHA-256: 0DF38A55D940F498478EB03683C94D4584236E100125B526A67650BA54DF4AE4. Treat the network purpose as unknown and Case 02 as potentially related to Case 01, not necessarily a separate incident.
+- Zeek DNS sample: 21 records; 8 NOERROR, 6 NXDOMAIN, 7 without response-code values. No confirmed C2 finding. NXDOMAIN alone is not malicious evidence.
+- The process path in the training logs is not a local Windows folder. Do not create it on the analyst machine.
+- The odd characters in the SCR filename appear ambiguously encoded in the export. A right-to-left override rule was considered but not created because the underlying character could not be confidently verified.
+
+DELIVERABLES
+- Reports:
+  reports\attack-coverage-matrix.md (8 technique rows: 6 Covered, 1 Observed (investigated), 1 Investigated (no finding))
+  reports\case-01-powershell-lsass.md
+  reports\case-02-scr-file-staging.md
+  reports\hunt-01-failed-logons.md
+  reports\hunt-02-hidden-powershell.md
+  reports\ioc-notes.md
+  reports\methodology.md
+  reports\executive-summary.md
+- Playbooks:
+  playbooks\playbook-01-suspicious-powershell.md
+  playbooks\playbook-02-suspicious-authentication.md
+  playbooks\playbook-03-suspicious-lsass-access.md
+- Notebooks:
+  01_zeek_dns_log_review.ipynb
+  02_host_log_review.ipynb
+  03_Authen_log_review.ipynb
+  04_data_dictionary.ipynb
+  The host notebook contains rendered Sigma rule and correlation test notes, including the latest T1055 and PsExec notes. Confirm it is saved with Ctrl+S.
+- Presentation:
+  presentation\Cyberion_ThreatShield_Final_Presentation.pptx
+  create_presentation.py
+  A copy was previously placed at C:\Users\Rahul\Downloads\Cyberion_ThreatShield_Final_Presentation.pptx.
+  IMPORTANT: The deck/script predates the latest T1055 and T1543.003 work and is stale. Update and regenerate it before final submission; copy the refreshed deck to Downloads if desired.
+- Other existing assets include cyberion-architecture.svg, Cyberion_Code_Explanation.docx, hidden_powershell_matches.json.
+
+CURRENT COMPLETION ESTIMATE
+Earlier rough estimate was about 65%; this is not a formal score. There are 11 Sigma rules total (8 standalone + 3 correlations). The three-correlation-rule target is met. The rule target is 15+ total rules, so at least four more are needed. The ATT&CK matrix has 8 techniques toward the 20+ target. Tactics represented exceed four, but technique count remains below target. Verify all PRD requirements against the original PRD before declaring completion.
+
+NEXT STEPS FOR THE NEXT COPILOT SESSION
+1. Read this handoff file and inspect the project state before changing anything.
+2. Update the presentation generator and regenerate the deck so it reflects 8 standalone rules, 3 correlation rules, T1055, T1543.003, and the current 8-technique matrix. Avoid unsupported claims.
+3. Continue adding evidence-backed detections. Add at least four more rules to reach 15 total; validate and test every rule against actual records. Avoid duplicate/noisy rules added only to inflate counts.
+4. Expand the ATT&CK matrix toward 20+ techniques only when the telemetry supports the mapping. Record limitations and false positives.
+5. Keep the executive summary and notebook notes synchronized as findings/rules change. Verify notebooks and docs are saved.
+6. Do a final quality review of Sigma syntax, case/hunt consistency, presentation numbers, evidence record references, and the source-type requirement in the original project brief.

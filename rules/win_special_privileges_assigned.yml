@@ -1,0 +1,21 @@
+title: Special Privileges Assigned to Logon
+id: 98bbd3c6-8bcd-4d5e-8c42-e2788a34a1dd
+status: experimental
+description: Detects Windows Event ID 4672 where special privileges are assigned to a new logon.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+tags:
+  - attack.t1078
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4672
+    Message|contains: 'Special privileges assigned to new logon'
+  filter_system:
+    SubjectUserName: SYSTEM
+  condition: selection and not filter_system
+falsepositives:
+  - Normal service and administrative account logons
+level: medium

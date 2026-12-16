@@ -1,0 +1,15 @@
+title: Suspicious SCR Launch Followed by TCP Connection
+id: 061efca3-942b-4ee5-96b8-bf813d55be79
+status: experimental
+description: Correlates a suspicious SCR process launch with a TCP connection from the same process within five minutes.
+correlation:
+  type: temporal_ordered
+  rules:
+    - suspicious_scr_execution
+    - suspicious_scr_network_connection
+  group-by:
+    - ProcessGuid
+  timespan: 5m
+falsepositives:
+  - Authorized SCR software making an expected TCP connection
+level: high

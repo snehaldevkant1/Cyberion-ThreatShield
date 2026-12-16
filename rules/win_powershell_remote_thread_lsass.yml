@@ -1,0 +1,21 @@
+title: PowerShell Creates Remote Thread in LSASS
+id: 5d52d85e-070c-438a-b2c2-d178a2d0aa21
+status: experimental
+description: Detects a PowerShell process creating a remote thread in LSASS.
+references:
+  - https://attack.mitre.org/techniques/T1055/
+tags:
+  - attack.t1055
+logsource:
+  product: windows
+  category: create_remote_thread
+detection:
+  selection:
+    Message|contains|all:
+      - 'CreateRemoteThread detected:'
+      - 'SourceImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      - 'TargetImage: C:\Windows\System32\lsass.exe'
+  condition: selection
+falsepositives:
+  - Authorized security testing or endpoint diagnostic tools
+level: high

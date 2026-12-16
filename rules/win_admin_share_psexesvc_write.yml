@@ -1,0 +1,22 @@
+title: PsExec Service Binary Write Access Requested on ADMIN$ Share
+id: 831ec935-3beb-4178-b74e-62e519150458
+name: psexesvc_admin_share_write
+status: experimental
+description: Detects Event ID 5145 write-data access requests for PSEXESVC.exe on the Windows ADMIN$ share; the event does not confirm that the write succeeded.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+tags:
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|contains: 'ADMIN$'
+    RelativeTargetName: 'PSEXESVC.exe'
+    AccessMask: '0x2'
+  condition: selection
+falsepositives:
+  - Authorized PsExec administration
+level: medium

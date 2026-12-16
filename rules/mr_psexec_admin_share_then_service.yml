@@ -1,0 +1,15 @@
+title: PsExec Admin Share Write Request Followed by Service Installation
+id: 450c2b9f-127d-4005-91b5-470f5d7df594
+status: experimental
+description: Correlates a PSEXESVC write-access request on ADMIN$ with subsequent PSEXESVC service installation on the same host within one minute.
+correlation:
+  type: temporal_ordered
+  rules:
+    - psexesvc_admin_share_write
+    - psexesvc_service_install
+  group-by:
+    - Hostname
+  timespan: 1m
+falsepositives:
+  - Authorized PsExec administration or software deployment
+level: high

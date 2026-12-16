@@ -1,0 +1,27 @@
+title: PowerShell Accessing LSASS With Broad Process Rights
+id: b7f09c2e-6ed2-4c8f-a0b1-35a5e3d1c842
+name: powershell_lsass_access
+status: experimental
+description: Detects PowerShell accessing LSASS with broad access values observed in the sample. This is a review signal, not proof of credential dumping.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+tags:
+ 
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection_process:
+    Message|contains|all:
+      - 'Process accessed:'
+      - 'SourceImage: C:\windows\system32\WindowsPowerShell\v1.0\PowerShell.exe'
+      - 'TargetImage: C:\windows\system32\lsass.exe'
+  selection_access:
+    Message|contains:
+      - 'GrantedAccess: 0x1F3FFF'
+      - 'GrantedAccess: 0x1FFFFF'
+  condition: selection_process and selection_access
+falsepositives:
+  - Authorized security testing or administrative diagnostics that inspect LSASS
+level: high

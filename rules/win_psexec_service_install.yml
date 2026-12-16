@@ -1,0 +1,20 @@
+title: PsExec Service Installation
+id: 862df2a5-4e16-4306-a253-e7609a1d78f7
+name: psexesvc_service_install
+status: experimental
+description: Detects installation of the PSEXESVC Windows service in event logs.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+tags:
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    Message|contains: 'Service Name:  PSEXESVC'
+  condition: selection
+falsepositives:
+  - Authorized use of PsExec for remote administration or software deployment
+level: medium

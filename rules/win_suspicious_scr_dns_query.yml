@@ -1,0 +1,18 @@
+title: DNS Query From Suspicious SCR Location
+id: 8b83cd1c-45ee-4904-9c83-e2e1f4c20cd7
+name: suspicious_scr_dns_query
+status: experimental
+description: Detects a DNS query from the observed SCR process in the training dataset.
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    Message|contains|all:
+      - 'Dns query:'
+      - 'Image: C:\ProgramData\victim\'
+      - 'QueryName: SCRANTON'
+  condition: selection
+falsepositives:
+  - Authorized software querying local host names
+level: medium

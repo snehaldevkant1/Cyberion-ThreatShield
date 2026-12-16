@@ -1,0 +1,15 @@
+title: Hidden PowerShell Followed by LSASS Access
+id: 50879861-69a9-4bf3-b6ea-16441dd8a0d4
+status: experimental
+description: Correlates hidden PowerShell launched with execution-policy bypass with subsequent LSASS access from the same process ID within ten minutes.
+correlation:
+  type: temporal_ordered
+  rules:
+    - hidden_powershell_bypass
+    - powershell_lsass_access
+  group-by:
+    - ProcessId
+  timespan: 10m
+falsepositives:
+  - Authorized security testing or administrative diagnostics
+level: high

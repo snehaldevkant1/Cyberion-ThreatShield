@@ -1,0 +1,16 @@
+title: Suspicious SCR Launch Followed by TCP and DNS Activity
+id: 5d5c5b88-703b-4448-86f1-0ef008f4515c
+status: experimental
+description: Correlates a suspicious SCR launch, a TCP connection, and a DNS query by the same process within five minutes.
+correlation:
+  type: temporal_ordered
+  rules:
+    - suspicious_scr_execution
+    - suspicious_scr_network_connection
+    - suspicious_scr_dns_query
+  group-by:
+    - ProcessGuid
+  timespan: 5m
+falsepositives:
+  - Authorized SCR software making expected network and DNS activity
+level: high
