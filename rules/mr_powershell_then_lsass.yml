@@ -1,5 +1,11 @@
 title: Hidden PowerShell Followed by LSASS Access
 id: 50879861-69a9-4bf3-b6ea-16441dd8a0d4
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1003/001/
+tags:
+  - attack.t1059.001
+  - attack.t1003.001
 status: experimental
 description: Correlates hidden PowerShell launched with execution-policy bypass with subsequent LSASS access from the same process ID within ten minutes.
 correlation:

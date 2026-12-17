@@ -1,5 +1,9 @@
 title: Suspicious SCR Launch Followed by TCP Connection
 id: 061efca3-942b-4ee5-96b8-bf813d55be79
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+tags:
+  - attack.t1204.002
 status: experimental
 description: Correlates a suspicious SCR process launch with a TCP connection from the same process within five minutes.
 correlation:

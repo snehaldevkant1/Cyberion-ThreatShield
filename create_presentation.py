@@ -192,8 +192,8 @@ y = 1.65
 for time, text in timeline:
     add_card(slide, time, text, 0.75, y, 5.5, 0.95, BLUE)
     y += 1.08
-add_card(slide, "Unknowns", "Purpose of private-IP TCP connection\nEntry point and initial execution method\nWhether credentials or data were affected", 7.0, 1.65, 5.55, 3.45, AMBER)
-add_textbox(slide, "Assessment: suspicious simulated activity related to Case 01.", 7.0, 5.42, 5.55, 0.42, 14, RED, True)
+add_card(slide, "Assessment", "True positive for suspicious activity in the training scenario.\n\nLikely root cause: execution of the observed SCR program; its origin and network purpose remain unknown.\n\nNo confirmed exfiltration, credential extraction, or persistence.", 7.0, 1.65, 5.55, 3.45, AMBER)
+add_textbox(slide, "This is not a real-world compromise finding.", 7.0, 5.42, 5.55, 0.42, 14, RED, True)
 add_footer(slide, 9)
 
 # 10 - Correlations
@@ -207,17 +207,17 @@ add_footer(slide, 10)
 
 # 11 - ATT&CK matrix
 slide = base_slide()
-add_title(slide, "ATT&CK Coverage", "20 techniques assessed across execution, discovery, collection and lateral movement")
-add_card(slide, "Direct detections / strong evidence", "T1059.001 PowerShell\nT1059.003 Windows Shell\nT1204.002 Malicious File\nT1078 Valid Accounts\nT1003.001 LSASS Memory\nT1055 Process Injection\nT1543.003 Windows Service\nT1021.002 Admin Shares\nT1218.011 Rundll32\nT1070.004 File Deletion\nT1560.001 Archive Collection\nT1570 Lateral Tool Transfer\nT1105 Ingress Tool Transfer", 0.75, 1.7, 6.05, 3.95, BLUE)
-add_card(slide, "Observed / investigated", "T1021.001 Remote Desktop\nT1016 Network Configuration\nT1053.005 Scheduled Task\nT1005 Local Data Collection\nT1135 Network Share Discovery\nT1027.003 Steganography\nT1071.004 DNS - no C2 finding\n\nEach row retains evidence and limitations.", 6.95, 1.7, 5.65, 3.95, AMBER)
-add_textbox(slide, "PRD matrix target met: 20 techniques. Perform a final source-to-row verification before submission.", 0.75, 5.92, 11.85, 0.42, 14, GREEN, True)
+add_title(slide, "ATT&CK Coverage", "20 techniques assessed: 6 covered, 13 partially covered, 1 not covered")
+add_card(slide, "Covered by tested rule + direct evidence (6)", "T1059.001 PowerShell\nT1003.001 LSASS Memory\nT1055 Process Injection\nT1543.003 Windows Service\nT1021.002 Admin Shares\nT1218.011 Rundll32", 0.75, 1.7, 5.3, 3.95, GREEN)
+add_card(slide, "Partial / not covered (14)", "Partial: T1204.002, T1078, T1021.001,\nT1059.003, T1016, T1070.004,\nT1560.001, T1053.005, T1005, T1135,\nT1570, T1105, T1027.003\n\nNot covered: T1071.004 DNS\n\nPartial rows lack specific detection or\nconclusive evidence; DNS C2 was not found.", 6.25, 1.7, 6.35, 3.95, AMBER)
+add_textbox(slide, "Coverage counts match the evidence-qualified matrix; partial techniques are not presented as confirmed detections.", 0.75, 5.92, 11.85, 0.42, 14, GREEN, True)
 add_footer(slide, 11)
 
 # 12 - Limitations
 slide = base_slide()
 add_title(slide, "Methodology and Limitations", "How evidence was handled")
 add_card(slide, "Method", "Hypothesis-first hunts\nSigma syntax and match tests\nUTC timeline correlation\nProcess GUID and PID linkage", 0.75, 1.72, 5.85, 3.25, BLUE)
-add_card(slide, "Limitations", "Simulated telemetry only\nRule match is not proof\nNo external IOC reputation data\nNo confirmed C2 or credential extraction", 6.75, 1.72, 5.85, 3.25, AMBER)
+add_card(slide, "Limitations", "Simulated telemetry only\nRule match is not proof\nExact IOC reputation not verified\nNo confirmed C2 or credential extraction", 6.75, 1.72, 5.85, 3.25, AMBER)
 add_footer(slide, 12)
 
 # 13 - Conclusion
@@ -225,10 +225,10 @@ slide = base_slide()
 add_title(slide, "Conclusion and Recommendations", "What to deliver next")
 add_bullets(slide, [
     "Preserve clear separation between observations, hypotheses and unknowns.",
-    "The 15-rule target is met (11 standalone, 4 correlations); preserve evidence and quality.",
-    "Perform a final source-to-row review of the 20-technique ATT&CK matrix.",
-    "Add external IOC reputation checks only for real-world or authorized analysis.",
-    "Finish by reconciling the brief, notebooks, reports and presentation.",
+    "The 15-rule target is met (11 standalone, 4 correlations); all rules have evidence and documented limitations.",
+    "The matrix has 6 Covered, 13 Partially Covered, and 1 Not Covered technique.",
+    "Two evidence-backed false-positive tuning passes are complete; a third remains outstanding pending a benign example.",
+    "Exact IOC reputation was not verified; public references provide dataset and actor context only.",
 ])
 add_textbox(slide, "All findings remain limited to simulated APT29 training telemetry.", 0.82, 6.23, 11.7, 0.38, 14, CYAN, True)
 add_footer(slide, 13)

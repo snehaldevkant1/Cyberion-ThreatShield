@@ -19,5 +19,14 @@ Determine whether the activity may indicate password guessing, a user mistake, o
 - **Benign/authorized:** Record the explanation and any tuning needed.
 - **Inconclusive:** Document what was checked and what evidence is still needed.
 
+## Containment
+With incident-lead and identity-team approval, revoke active sessions or temporarily restrict the account when the evidence supports account compromise. Block a source only after validating ownership and business impact. Preserve authentication and endpoint logs before making changes.
+
+## Eradication and recovery
+If compromise is confirmed, reset credentials using the identity team's process, review MFA and recovery factors, remove unauthorized access or persistence, and validate account activity after recovery. Restore normal access only after the account owner and incident lead approve.
+
+## Stakeholder communications
+Notify the incident lead, identity team, and affected account owner through approved channels. Communicate the time range, confirmed success/failure events, actions taken, user guidance, and unresolved questions while avoiding disclosure of sensitive authentication details.
+
 ## Dataset note
 Hunt 01 found no exact failed-logon phrase, and its broad keyword results included unrelated events. That result is inconclusive; it does not confirm password guessing.

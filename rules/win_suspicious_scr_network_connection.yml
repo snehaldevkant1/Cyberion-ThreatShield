@@ -1,6 +1,10 @@
 title: Network Connection From Suspicious SCR Location
 id: 83e14d0c-31a7-45f0-a16c-9e4a5b7d2c61
 name: suspicious_scr_network_connection
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+tags:
+  - attack.t1204.002
 status: experimental
 description: Detects an initiated TCP connection from an SCR image under the observed ProgramData victim directory.
 logsource:

@@ -1,5 +1,9 @@
 title: Suspicious SCR Launch Followed by TCP and DNS Activity
 id: 5d5c5b88-703b-4448-86f1-0ef008f4515c
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+tags:
+  - attack.t1204.002
 status: experimental
 description: Correlates a suspicious SCR launch, a TCP connection, and a DNS query by the same process within five minutes.
 correlation:

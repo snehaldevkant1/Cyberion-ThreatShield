@@ -1,5 +1,11 @@
 title: PsExec Admin Share Write Request Followed by Service Installation
 id: 450c2b9f-127d-4005-91b5-470f5d7df594
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://attack.mitre.org/techniques/T1543/003/
+tags:
+  - attack.t1021.002
+  - attack.t1543.003
 status: experimental
 description: Correlates a PSEXESVC write-access request on ADMIN$ with subsequent PSEXESVC service installation on the same host within one minute.
 correlation:

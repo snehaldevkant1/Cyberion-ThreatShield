@@ -1,6 +1,10 @@
 title: DNS Query From Suspicious SCR Location
 id: 8b83cd1c-45ee-4904-9c83-e2e1f4c20cd7
 name: suspicious_scr_dns_query
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+tags:
+  - attack.t1204.002
 status: experimental
 description: Detects a DNS query from the observed SCR process in the training dataset.
 logsource:

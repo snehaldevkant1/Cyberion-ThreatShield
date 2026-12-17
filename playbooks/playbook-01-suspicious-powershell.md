@@ -19,6 +19,15 @@ Verify whether the PowerShell activity is suspicious, understand its scope, and 
 - **Benign/authorized:** Record the reason and any tuning needed.
 - **Inconclusive:** Preserve evidence and request further investigation.
 
+## Containment
+With incident-lead approval, isolate the affected host using the organization's endpoint controls while preserving forensic access. Disable or restrict an account only when evidence links it to the activity and the identity team approves. Avoid terminating processes before volatile evidence is captured.
+
+## Eradication and recovery
+After evidence collection, remove confirmed malicious artifacts through the approved response process, remediate the execution path or persistence mechanism if found, rotate credentials only when exposure is supported, and restore the host from a trusted source if integrity is uncertain. Validate monitoring and normal business operation before returning it to service.
+
+## Stakeholder communications
+Notify the incident lead and endpoint, identity, and business owners through approved channels. Share confirmed facts, affected assets/accounts, actions taken, remaining uncertainties, and the next update time; do not describe dataset observations as a real incident.
+
 ## Documentation
 Record the evidence reviewed, decision, actions taken, approver, and unresolved questions.
 

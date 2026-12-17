@@ -19,5 +19,14 @@ Assess potential credential-access activity without assuming that access means c
 - **Benign/authorized:** Record the explanation and any tuning needed.
 - **Inconclusive:** Preserve evidence and identify what further investigation is needed.
 
+## Containment
+With incident-lead approval, isolate the affected host using approved endpoint controls and preserve volatile evidence. Restrict a suspected source account only when supporting evidence and the identity team justify it. Do not assume LSASS access means credentials were extracted.
+
+## Eradication and recovery
+After evidence is preserved, remove confirmed malicious tooling and persistence, investigate any process injection or credential-access evidence, and rotate potentially exposed credentials only when the response team determines exposure is plausible. Rebuild from a trusted image if host integrity cannot be established; validate endpoint protections before reconnecting it.
+
+## Stakeholder communications
+Notify the incident lead, endpoint and identity teams, and affected system owner through approved channels. Report the process/host evidence, whether credential access or extraction was confirmed, containment actions, and remaining uncertainty. Use approved channels for any credential-exposure notification.
+
 ## Dataset note
 The APT29 dataset is simulated training telemetry. LSASS access is a concern to investigate, but by itself does not prove credentials were extracted.
